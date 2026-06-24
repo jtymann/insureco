@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Content, fetchOneEntry, isPreviewing } from '@builder.io/sdk-react';
 import { BUILDER_CUSTOM_COMPONENTS } from '../builder-registry';
 
-const BUILDER_API_KEY = import.meta.env.VITE_BUILDER_PUBLIC_API_KEY;
+const BUILDER_API_KEY = import.meta.env.VITE_PUBLIC_BUILDER_KEY;
 
 export default function BuilderPage() {
   const location = useLocation();

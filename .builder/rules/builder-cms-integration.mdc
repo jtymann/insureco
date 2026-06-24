@@ -13,7 +13,7 @@ Installed: yes
 
 ## API Key
 
-Set `VITE_BUILDER_PUBLIC_API_KEY` in `.env` (get it from https://builder.io/account/space).
+Set `VITE_PUBLIC_BUILDER_KEY` in `.env` (get it from https://builder.io/account/space).
 
 ## Architecture
 
