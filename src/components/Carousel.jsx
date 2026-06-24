@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Blocks } from '@builder.io/sdk-react';
 import { ChevronLeft, ChevronRight } from '@carbon/icons-react';
 import './Carousel.scss';
 
@@ -7,6 +8,8 @@ export default function Carousel({
   autoAdvanceInterval = 5,
   slides = [],
   builderBlock,
+  context,
+  registeredComponents,
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const timerRef = useRef(null);
@@ -19,7 +22,6 @@ export default function Carousel({
   const goNext = useCallback(() => goTo(currentIndex + 1), [currentIndex, goTo]);
   const goPrev = useCallback(() => goTo(currentIndex - 1), [currentIndex, goTo]);
 
-  // Reset auto-advance timer whenever slide changes or interval changes
   useEffect(() => {
     if (autoAdvanceInterval <= 0 || slideCount <= 1) return;
     clearInterval(timerRef.current);
@@ -28,6 +30,23 @@ export default function Carousel({
   }, [autoAdvanceInterval, slideCount, goNext]);
 
   const isEmpty = slideCount === 0;
+
+  const renderSlideContent = (slide, index) => {
+    // When running inside Builder CMS, slide.content is an array of BuilderBlock objects
+    if (Array.isArray(slide.content)) {
+      return (
+        <Blocks
+          blocks={slide.content}
+          parent={builderBlock?.id}
+          path={`component.options.slides.${index}.content`}
+          context={context}
+          registeredComponents={registeredComponents}
+        />
+      );
+    }
+    // Fallback for Storybook / non-Builder usage where content is a ReactNode
+    return slide.content;
+  };
 
   return (
     <div className="carousel" aria-label={name} aria-roledescription="carousel">
@@ -50,7 +69,7 @@ export default function Carousel({
                 aria-roledescription="slide"
                 aria-label={`Slide ${index + 1} of ${slideCount}`}
               >
-                {slide.content}
+                {renderSlideContent(slide, index)}
               </div>
             );
           })

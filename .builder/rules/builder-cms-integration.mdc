@@ -1,0 +1,59 @@
+---
+description: Builder.io CMS integration — SDK setup, component registration, and carousel component
+globs:
+alwaysApply: false
+---
+
+# Builder CMS Integration
+
+## SDK
+
+Package: `@builder.io/sdk-react` v5 (gen2)  
+Installed: yes
+
+## API Key
+
+Set `VITE_BUILDER_PUBLIC_API_KEY` in `.env` (get it from https://builder.io/account/space).
+
+## Architecture
+
+| File | Purpose |
+|---|---|
+| `src/builder-registry.js` | Array of `RegisteredComponent` objects — import `BUILDER_CUSTOM_COMPONENTS` from here |
+| `src/pages/BuilderPage.jsx` | Catch-all route that fetches and renders Builder `page` model content |
+| `src/App.jsx` | Has a `<Route path="*">` that renders `<BuilderPage />` |
+
+## Adding a Custom Component
+
+1. Create the component in `src/components/`.
+2. Accept `builderBlock`, `context`, and `registeredComponents` props so Builder can wire up droppable sub-blocks.
+3. Use `<Blocks blocks={...} parent={builderBlock?.id} path="..." context={context} registeredComponents={registeredComponents} />` from `@builder.io/sdk-react` for any droppable areas.
+4. Add an entry to `BUILDER_CUSTOM_COMPONENTS` in `src/builder-registry.js`.
+
+### Input types
+
+- `string` — text input
+- `number` — numeric input
+- `boolean` — toggle
+- `list` — repeatable list; add `subFields` for per-item fields
+- `uiBlocks` — droppable blocks area (use with `<Blocks>`)
+
+## Hero Carousel
+
+Component: `src/components/Carousel.jsx`  
+Story: `src/stories/Carousel.stories.jsx`
+
+### Configurable inputs (in Builder CMS)
+
+| Input | Type | Default | Description |
+|---|---|---|---|
+| `name` | string | "Hero Carousel" | Label for this carousel |
+| `autoAdvanceInterval` | number | 5 | Seconds between auto-advance; 0 = disabled |
+| `slides` | list | 2 empty slides | Each slide has a `content` uiBlocks field |
+
+### How to use in Builder
+
+1. Drag the **Hero Carousel** component onto a page.
+2. In the right panel, set the name and auto-advance interval.
+3. Click a slide to expand it, then drag hero sections into the **Slide Content** droppable area.
+4. Add more slides via the **+** button in the slides list.
