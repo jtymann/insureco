@@ -1,0 +1,156 @@
+@use '../styles/tokens' as *;
+
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+// ============================================
+// Viewport & Slides
+// ============================================
+
+.carousel__viewport {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  background: var(--background-secondary);
+}
+
+.carousel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  width: 100%;
+  height: 100%;
+
+  &--active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+// ============================================
+// Empty state (Builder editor placeholder)
+// ============================================
+
+.carousel__empty-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  border: 2px dashed var(--border-subtle);
+  background: var(--background-secondary);
+}
+
+.carousel__empty-label {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  text-align: center;
+  padding: var(--spacing-05);
+}
+
+// ============================================
+// Controls bar (arrows + dots)
+// ============================================
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-04);
+  padding: var(--spacing-04) 0;
+  background: var(--background-primary);
+}
+
+// ============================================
+// Arrow buttons
+// ============================================
+
+.carousel__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--background-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    background: var(--interactive-primary);
+    color: var(--text-on-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--interactive-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================
+// Dot indicators
+// ============================================
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+}
+
+.carousel__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: var(--interactive-primary);
+    transform: scale(1.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--interactive-primary);
+    outline-offset: 2px;
+  }
+
+  &--active {
+    background: var(--interactive-primary);
+    transform: scale(1.25);
+  }
+}
+
+// ============================================
+// Responsive
+// ============================================
+
+@media (max-width: 671px) {
+  .carousel__viewport {
+    min-height: 280px;
+  }
+
+  .carousel__empty-slot {
+    min-height: 280px;
+  }
+
+  .carousel__arrow {
+    width: 2rem;
+    height: 2rem;
+  }
+}
