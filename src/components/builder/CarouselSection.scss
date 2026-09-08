@@ -1,0 +1,87 @@
+@use '../../styles/tokens' as *;
+
+.builder-carousel {
+  position: relative;
+  width: 100%;
+
+  &--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: var(--spacing-07);
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--background-secondary);
+  }
+
+  &__empty-text {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: var(--body-md-size);
+  }
+
+  &__viewport {
+    position: relative;
+    width: 100%;
+  }
+
+  &__slide {
+    display: none;
+
+    &--active {
+      display: block;
+    }
+  }
+
+  &__controls {
+    position: absolute;
+    left: 50%;
+    bottom: var(--spacing-05);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-03);
+    padding: var(--spacing-02) var(--spacing-03);
+    border-radius: var(--radius-full);
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 2;
+  }
+
+  &__arrow.cds--btn.cds--btn--ghost {
+    color: var(--text-on-color);
+    min-height: 2rem;
+    width: 2rem;
+    padding: 0;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--text-on-color);
+    }
+  }
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-02);
+  }
+
+  &__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-circle);
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background var(--duration-fast-02) var(--easing-standard);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    &--active {
+      background: var(--text-on-color);
+    }
+  }
+}

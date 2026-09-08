@@ -1,0 +1,32 @@
+---
+description: CarouselSection component - a Builder CMS container that accepts dragged-in slides (e.g. HeroSection, SplitHero)
+globs:
+alwaysApply: false
+---
+
+# CarouselSection
+
+`src/components/builder/CarouselSection.jsx` + `.scss`
+
+A Builder CMS shell component that starts empty and accepts any dragged-in child blocks as slides (typically `HeroSection` or `SplitHero`). Only one slide is visible at a time; navigation is via bottom-centered dots and left/right arrows.
+
+## Builder CMS registration
+
+Registered in `src/components/builder/builderComponents.js` with `canHaveChildren: true` and `defaultChildren: []`, so it renders empty in the editor until sections are dragged into it.
+
+Inputs:
+- `name` (string) — label used as the `aria-label` for the carousel region. Also shown as the empty-state placeholder text.
+- `autoAdvanceSeconds` (number, default `5`) — seconds between automatic slide changes. `0` disables auto-advance.
+
+Children are passed in automatically by `@builder.io/sdk-react` as the `children` prop (array of rendered blocks) whenever `canHaveChildren: true` — no `withChildren` HOC or extra wiring is needed for this SDK.
+
+## Behavior notes
+
+- Slides are read via `Children.toArray(children)`; only the active slide is displayed (others get `display: none`), so full-bleed sections like `HeroSection` keep their own height/background without carousel-specific overrides.
+- Dots/arrows only render when there are 2+ slides.
+- Auto-advance pauses automatically when there's 0 or 1 slide, and resets if `autoAdvanceSeconds` or slide count changes.
+- Empty state (no children) renders a dashed placeholder box with the configured `name` so editors know where to drag content.
+
+## Gallery
+
+Preview variants (empty shell + two `HeroSection` slides) are in `src/pages/ComponentGalleryPage.jsx` under the "Sections" group.

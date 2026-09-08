@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import HeroSection from '../components/builder/HeroSection';
+import CarouselSection from '../components/builder/CarouselSection';
 import BenefitCard from '../components/builder/BenefitCard';
 import SplitHero from '../components/builder/SplitHero';
 import TestimonialsSection from '../components/builder/TestimonialsSection';
@@ -61,6 +62,42 @@ const COMPONENTS = [
                 secondaryCtaText="Learn More"
                 secondaryCtaUrl="/"
               />
+            ),
+          },
+        ],
+      },
+      {
+        id: 'carousel-section',
+        name: 'CarouselSection',
+        description: 'Empty shell you drag hero sections into. Renders bottom-centered dots and arrows for navigation, with an optional auto-advance timer.',
+        inputs: 'name, autoAdvanceSeconds (0 disables auto-advance), children (drag any sections in)',
+        variants: [
+          {
+            label: 'Empty — no slides dragged in yet',
+            render: () => <CarouselSection name="Homepage Carousel" autoAdvanceSeconds={0} />,
+          },
+          {
+            label: 'Two hero slides · auto-advance disabled',
+            render: () => (
+              <CarouselSection name="Homepage Carousel" autoAdvanceSeconds={0}>
+                <HeroSection
+                  headline="Protect Your Future with Confidence"
+                  tagline="Comprehensive car and home insurance designed for the modern world."
+                  primaryCtaText="Sign Up Now"
+                  primaryCtaUrl="/signup"
+                  secondaryCtaText="Learn More"
+                  secondaryCtaUrl="/"
+                  backgroundImage="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&q=80&auto=format&fit=crop"
+                />
+                <HeroSection
+                  headline="Simple. Fast. Trusted."
+                  tagline="Get covered in minutes, not days."
+                  primaryCtaText="Get a Quote"
+                  primaryCtaUrl="/signup"
+                  secondaryCtaText=""
+                  backgroundImage="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80&auto=format&fit=crop"
+                />
+              </CarouselSection>
             ),
           },
         ],

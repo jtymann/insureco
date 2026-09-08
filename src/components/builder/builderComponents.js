@@ -1,4 +1,5 @@
 import HeroSection from './HeroSection';
+import CarouselSection from './CarouselSection';
 import Divider from './Divider';
 import BenefitCard from './BenefitCard';
 import SplitHero from './SplitHero';
@@ -28,6 +29,16 @@ const icons = {
     <rect x="20" y="26" width="12" height="6" rx="1.5" fill="none" stroke="#525252" stroke-width="1"/>
     <circle cx="38" cy="11" r="5" fill="none" stroke="#8d8d8d" stroke-width="1"/>
     <line x1="35" y1="14" x2="41" y2="8" stroke="#8d8d8d" stroke-width="0.75"/>
+  </svg>`,
+
+  // Slide frame with dots and side arrows — represents a carousel shell
+  CarouselSection: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 36">
+    <rect x="2" y="2" width="44" height="26" rx="2" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+    <path d="M6 15 L2 15 M2 15 L4.5 12.5 M2 15 L4.5 17.5" fill="none" stroke="#525252" stroke-width="1.1"/>
+    <path d="M42 15 L46 15 M46 15 L43.5 12.5 M46 15 L43.5 17.5" fill="none" stroke="#525252" stroke-width="1.1"/>
+    <circle cx="19" cy="32" r="1.5" fill="#da1e28" stroke="none"/>
+    <circle cx="24" cy="32" r="1.5" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+    <circle cx="29" cy="32" r="1.5" fill="none" stroke="#8d8d8d" stroke-width="1"/>
   </svg>`,
 
   // Card with icon circle, title bar, and description lines
@@ -138,6 +149,25 @@ const builderComponents = [
       { name: 'primaryCtaUrl', type: 'string', defaultValue: '/signup' },
       { name: 'secondaryCtaText', type: 'string', defaultValue: 'Learn More' },
       { name: 'secondaryCtaUrl', type: 'string', defaultValue: '/' },
+    ],
+  },
+  {
+    component: CarouselSection,
+    name: 'CarouselSection',
+    friendlyName: 'Carousel',
+    image: toDataURI(icons.CarouselSection),
+    canHaveChildren: true,
+    defaultChildren: [],
+    inputs: [
+      { name: 'name', type: 'string', friendlyName: 'Carousel Name', defaultValue: 'Carousel' },
+      {
+        name: 'autoAdvanceSeconds',
+        type: 'number',
+        friendlyName: 'Auto-Advance Timer (seconds)',
+        helperText: 'Time between automatic slide changes. Set to 0 to disable auto-advance.',
+        defaultValue: 5,
+        min: 0,
+      },
     ],
   },
   {
