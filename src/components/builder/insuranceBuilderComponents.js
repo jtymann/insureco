@@ -2,6 +2,7 @@ import PolicyCard from './PolicyCard';
 import CoverageComparisonTable from './CoverageComparisonTable';
 import QuoteCalculator from './QuoteCalculator';
 import ClaimsProcessTimeline, { TIMELINE_ICONS } from './ClaimsProcessTimeline';
+import AgentContactCard from './AgentContactCard';
 
 const svg = (body) =>
   `data:image/svg+xml,${encodeURIComponent(
@@ -44,6 +45,14 @@ const icons = {
     <rect x="4" y="26" width="8" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
     <rect x="19" y="26" width="8" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
     <rect x="34" y="26" width="8" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>`),
+  AgentContactCard: svg(`
+    <rect x="2" y="6" width="44" height="24" rx="2" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+    <circle cx="13" cy="15" r="5" fill="none" stroke="#da1e28" stroke-width="1.25"/>
+    <path d="M7 26 Q13 19 19 26" fill="none" stroke="#da1e28" stroke-width="1"/>
+    <rect x="24" y="10" width="16" height="3" rx="1" fill="none" stroke="#161616" stroke-width="1"/>
+    <rect x="24" y="16" width="12" height="2" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
+    <rect x="24" y="20" width="14" height="2" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
+    <rect x="24" y="24" width="10" height="3" rx="1.5" fill="none" stroke="#da1e28" stroke-width="1"/>`),
 };
 
 const insuranceBuilderComponents = [
@@ -181,6 +190,21 @@ const insuranceBuilderComponents = [
           { title: 'Get paid', description: 'Once approved, you receive your payment directly.', icon: 'Money' },
         ],
       },
+    ],
+  },
+  {
+    component: AgentContactCard,
+    name: 'AgentContactCard',
+    image: icons.AgentContactCard,
+    inputs: [
+      { name: 'photo', type: 'file', allowedFileTypes: ['jpeg', 'jpg', 'png', 'webp'] },
+      { name: 'photoAlt', type: 'string', defaultValue: '', helperText: 'Defaults to the agent name' },
+      { name: 'name', type: 'string', defaultValue: 'Jordan Rivera' },
+      { name: 'title', type: 'string', defaultValue: 'Licensed Insurance Agent' },
+      { name: 'phone', type: 'string', defaultValue: '(555) 123-4567' },
+      { name: 'email', type: 'string', defaultValue: 'jordan.rivera@insureco.example' },
+      { name: 'ctaText', type: 'string', defaultValue: 'Schedule a Call' },
+      { name: 'ctaUrl', type: 'string', defaultValue: '/signup' },
     ],
   },
 ];

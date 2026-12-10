@@ -13,6 +13,7 @@ import PolicyCard from '../components/builder/PolicyCard';
 import CoverageComparisonTable from '../components/builder/CoverageComparisonTable';
 import QuoteCalculator from '../components/builder/QuoteCalculator';
 import ClaimsProcessTimeline from '../components/builder/ClaimsProcessTimeline';
+import AgentContactCard from '../components/builder/AgentContactCard';
 import './ComponentGalleryPage.scss';
 
 // ── Component definitions ────────────────────────────────────────────────────
@@ -255,6 +256,13 @@ const COMPONENTS = [
         description: 'Numbered steps with title, description and icon. Vertical on mobile, horizontal on tablet and up.',
         inputs: 'heading, showIcons, steps[{title, description, icon}]',
         variants: [{ label: 'Default', render: () => <ClaimsProcessTimeline /> }],
+      },
+      {
+        id: 'agent-contact-card',
+        name: 'AgentContactCard',
+        description: 'Agent photo, name, title, phone, email and CTA. Falls back to an avatar icon when no photo is set.',
+        inputs: 'photo, photoAlt, name, title, phone, email, ctaText, ctaUrl',
+        variants: [{ label: 'Default (no photo)', render: () => <AgentContactCard /> }],
       },
     ],
   },
