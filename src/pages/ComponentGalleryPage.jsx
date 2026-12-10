@@ -9,6 +9,12 @@ import BuilderEyebrow from '../components/builder/BuilderEyebrow';
 import BuilderSubtitle from '../components/builder/BuilderSubtitle';
 import BuilderBody from '../components/builder/BuilderBody';
 import Divider from '../components/builder/Divider';
+import PolicyCard from '../components/builder/PolicyCard';
+import CoverageComparisonTable from '../components/builder/CoverageComparisonTable';
+import QuoteCalculator from '../components/builder/QuoteCalculator';
+import ClaimsProcessTimeline from '../components/builder/ClaimsProcessTimeline';
+import AgentContactCard from '../components/builder/AgentContactCard';
+import FaqAccordion from '../components/builder/FaqAccordion';
 import './ComponentGalleryPage.scss';
 
 // ── Component definitions ────────────────────────────────────────────────────
@@ -214,6 +220,59 @@ const COMPONENTS = [
               />
             ),
           },
+        ],
+      },
+    ],
+  },
+  {
+    group: 'Insurance',
+    items: [
+      {
+        id: 'policy-card',
+        name: 'PolicyCard',
+        description: 'Plan card with price, feature list and CTA. The highlighted variant adds a red border, badge and primary CTA.',
+        inputs: 'planName, pricePerMonth, priceSuffix, description, features[], ctaText, ctaUrl, highlighted, badgeText',
+        variants: [
+          { label: 'Default', render: () => <div style={{ maxWidth: 360 }}><PolicyCard /></div> },
+          { label: 'Highlighted', render: () => <div style={{ maxWidth: 360 }}><PolicyCard planName="Premium" pricePerMonth="129" highlighted /></div> },
+        ],
+      },
+      {
+        id: 'coverage-comparison-table',
+        name: 'CoverageComparisonTable',
+        description: 'Plans as columns, coverage rows as rows. Cell values "yes"/"no" render a check/cross; any other text is shown as-is. Scrolls horizontally on small screens.',
+        inputs: 'heading, featureColumnLabel, plans[{name, highlighted}], rows[{label, values}]',
+        variants: [{ label: 'Default', render: () => <CoverageComparisonTable /> }],
+      },
+      {
+        id: 'quote-calculator',
+        name: 'QuoteCalculator',
+        description: 'Simple form that shows a clearly placeholder monthly premium estimate. Not a real rating engine.',
+        inputs: 'heading, description, coverageTypes[{label, baseRate}], defaultCoverageAmount, ctaText, disclaimer',
+        variants: [{ label: 'Default', render: () => <QuoteCalculator /> }],
+      },
+      {
+        id: 'claims-process-timeline',
+        name: 'ClaimsProcessTimeline',
+        description: 'Numbered steps with title, description and icon. Vertical on mobile, horizontal on tablet and up.',
+        inputs: 'heading, showIcons, steps[{title, description, icon}]',
+        variants: [{ label: 'Default', render: () => <ClaimsProcessTimeline /> }],
+      },
+      {
+        id: 'agent-contact-card',
+        name: 'AgentContactCard',
+        description: 'Agent photo, name, title, phone, email and CTA. Falls back to an avatar icon when no photo is set.',
+        inputs: 'photo, photoAlt, name, title, phone, email, ctaText, ctaUrl',
+        variants: [{ label: 'Default (no photo)', render: () => <AgentContactCard /> }],
+      },
+      {
+        id: 'faq-accordion',
+        name: 'FaqAccordion',
+        description: 'Question/answer accordion with an option to keep only one item open at a time.',
+        inputs: 'heading, singleOpen, items[{question, answer}]',
+        variants: [
+          { label: 'Multiple open', render: () => <FaqAccordion /> },
+          { label: 'One open at a time', render: () => <FaqAccordion singleOpen /> },
         ],
       },
     ],
