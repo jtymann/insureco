@@ -9,6 +9,7 @@ import BuilderEyebrow from './BuilderEyebrow';
 import BuilderSubtitle from './BuilderSubtitle';
 import BuilderBody from './BuilderBody';
 import CarbonButton from './CarbonButton';
+import insuranceBuilderComponents from './insuranceBuilderComponents';
 
 const ALIGN_OPTIONS = [
   { label: 'Left', value: 'left' },
@@ -125,6 +126,8 @@ const toDataURI = (svg) =>
   `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
 
 const builderComponents = [
+  ...insuranceBuilderComponents,
+
   // ── Section components ──────────────────────────────────────────────────────
   {
     component: HeroSection,
