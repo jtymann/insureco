@@ -1,4 +1,5 @@
 import PolicyCard from './PolicyCard';
+import CoverageComparisonTable from './CoverageComparisonTable';
 
 const svg = (body) =>
   `data:image/svg+xml,${encodeURIComponent(
@@ -13,6 +14,15 @@ const icons = {
     <rect x="15" y="17" width="18" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
     <rect x="15" y="21" width="16" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
     <rect x="15" y="28" width="18" height="4" rx="1.5" fill="none" stroke="#da1e28" stroke-width="1.1"/>`),
+  CoverageComparisonTable: svg(`
+    <rect x="2" y="3" width="44" height="30" rx="2" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+    <line x1="2" y1="11" x2="46" y2="11" stroke="#8d8d8d" stroke-width="0.9"/>
+    <line x1="18" y1="3" x2="18" y2="33" stroke="#8d8d8d" stroke-width="0.75"/>
+    <line x1="32" y1="3" x2="32" y2="33" stroke="#8d8d8d" stroke-width="0.75"/>
+    <polyline points="23,19 25,21 28,17" fill="none" stroke="#da1e28" stroke-width="1.25"/>
+    <line x1="37" y1="17" x2="41" y2="21" stroke="#525252" stroke-width="1"/>
+    <line x1="41" y1="17" x2="37" y2="21" stroke="#525252" stroke-width="1"/>
+    <polyline points="23,27 25,29 28,25" fill="none" stroke="#da1e28" stroke-width="1.25"/>`),
 };
 
 const insuranceBuilderComponents = [
@@ -48,6 +58,49 @@ const insuranceBuilderComponents = [
         type: 'string',
         defaultValue: 'Most Popular',
         helperText: 'Shown only when highlighted',
+      },
+    ],
+  },
+  {
+    component: CoverageComparisonTable,
+    name: 'CoverageComparisonTable',
+    image: icons.CoverageComparisonTable,
+    inputs: [
+      { name: 'heading', type: 'string', defaultValue: 'Compare Coverage' },
+      { name: 'featureColumnLabel', type: 'string', defaultValue: 'Coverage' },
+      {
+        name: 'plans',
+        type: 'list',
+        subFields: [
+          { name: 'name', type: 'string', defaultValue: 'Plan' },
+          { name: 'highlighted', type: 'boolean', defaultValue: false },
+        ],
+        defaultValue: [
+          { name: 'Basic', highlighted: false },
+          { name: 'Standard', highlighted: true },
+          { name: 'Premium', highlighted: false },
+        ],
+      },
+      {
+        name: 'rows',
+        type: 'list',
+        subFields: [
+          { name: 'label', type: 'string', defaultValue: 'Coverage item' },
+          {
+            name: 'values',
+            type: 'string',
+            defaultValue: 'yes, yes, yes',
+            helperText:
+              'Comma-separated, one value per plan in order. Use "yes" for a check, "no" for a cross, or any text (e.g. $500).',
+          },
+        ],
+        defaultValue: [
+          { label: 'Liability coverage', values: 'yes, yes, yes' },
+          { label: 'Collision coverage', values: 'no, yes, yes' },
+          { label: 'Roadside assistance', values: 'no, yes, yes' },
+          { label: 'Deductible', values: '$1,000, $500, $250' },
+          { label: 'Rental car reimbursement', values: 'no, no, yes' },
+        ],
       },
     ],
   },

@@ -10,6 +10,7 @@ import BuilderSubtitle from '../components/builder/BuilderSubtitle';
 import BuilderBody from '../components/builder/BuilderBody';
 import Divider from '../components/builder/Divider';
 import PolicyCard from '../components/builder/PolicyCard';
+import CoverageComparisonTable from '../components/builder/CoverageComparisonTable';
 import './ComponentGalleryPage.scss';
 
 // ── Component definitions ────────────────────────────────────────────────────
@@ -231,6 +232,13 @@ const COMPONENTS = [
           { label: 'Default', render: () => <div style={{ maxWidth: 360 }}><PolicyCard /></div> },
           { label: 'Highlighted', render: () => <div style={{ maxWidth: 360 }}><PolicyCard planName="Premium" pricePerMonth="129" highlighted /></div> },
         ],
+      },
+      {
+        id: 'coverage-comparison-table',
+        name: 'CoverageComparisonTable',
+        description: 'Plans as columns, coverage rows as rows. Cell values "yes"/"no" render a check/cross; any other text is shown as-is. Scrolls horizontally on small screens.',
+        inputs: 'heading, featureColumnLabel, plans[{name, highlighted}], rows[{label, values}]',
+        variants: [{ label: 'Default', render: () => <CoverageComparisonTable /> }],
       },
     ],
   },
