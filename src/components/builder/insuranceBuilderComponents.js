@@ -1,6 +1,7 @@
 import PolicyCard from './PolicyCard';
 import CoverageComparisonTable from './CoverageComparisonTable';
 import QuoteCalculator from './QuoteCalculator';
+import ClaimsProcessTimeline, { TIMELINE_ICONS } from './ClaimsProcessTimeline';
 
 const svg = (body) =>
   `data:image/svg+xml,${encodeURIComponent(
@@ -32,6 +33,17 @@ const icons = {
     <rect x="26" y="13" width="14" height="5" rx="1" fill="none" stroke="#525252" stroke-width="1"/>
     <rect x="8" y="21" width="12" height="4" rx="1.5" fill="none" stroke="#da1e28" stroke-width="1.1"/>
     <rect x="8" y="28" width="20" height="3.5" rx="1" fill="none" stroke="#161616" stroke-width="1.25"/>`),
+  ClaimsProcessTimeline: svg(`
+    <line x1="9" y1="12" x2="39" y2="12" stroke="#8d8d8d" stroke-width="1"/>
+    <circle cx="9" cy="12" r="4" fill="none" stroke="#da1e28" stroke-width="1.25"/>
+    <circle cx="24" cy="12" r="4" fill="none" stroke="#da1e28" stroke-width="1.25"/>
+    <circle cx="39" cy="12" r="4" fill="none" stroke="#da1e28" stroke-width="1.25"/>
+    <rect x="4" y="21" width="10" height="2" rx="0.75" fill="none" stroke="#161616" stroke-width="0.9"/>
+    <rect x="19" y="21" width="10" height="2" rx="0.75" fill="none" stroke="#161616" stroke-width="0.9"/>
+    <rect x="34" y="21" width="10" height="2" rx="0.75" fill="none" stroke="#161616" stroke-width="0.9"/>
+    <rect x="4" y="26" width="8" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
+    <rect x="19" y="26" width="8" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
+    <rect x="34" y="26" width="8" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>`),
 };
 
 const insuranceBuilderComponents = [
@@ -144,6 +156,30 @@ const insuranceBuilderComponents = [
         type: 'string',
         defaultValue:
           'Placeholder estimate for demonstration only. This is not a real quote and does not reflect actual rates.',
+      },
+    ],
+  },
+  {
+    component: ClaimsProcessTimeline,
+    name: 'ClaimsProcessTimeline',
+    image: icons.ClaimsProcessTimeline,
+    inputs: [
+      { name: 'heading', type: 'string', defaultValue: 'How Claims Work' },
+      { name: 'showIcons', type: 'boolean', defaultValue: true },
+      {
+        name: 'steps',
+        type: 'list',
+        subFields: [
+          { name: 'title', type: 'string', defaultValue: 'Step title' },
+          { name: 'description', type: 'longText', defaultValue: 'Describe this step.' },
+          { name: 'icon', type: 'string', defaultValue: 'Document', enum: Object.keys(TIMELINE_ICONS) },
+        ],
+        defaultValue: [
+          { title: 'Report your claim', description: 'Call us or file online as soon as it is safe to do so.', icon: 'Phone' },
+          { title: 'Submit documentation', description: 'Upload photos, receipts, and any police or incident reports.', icon: 'DocumentAdd' },
+          { title: 'Claim review', description: 'An adjuster reviews your claim and may contact you for details.', icon: 'Search' },
+          { title: 'Get paid', description: 'Once approved, you receive your payment directly.', icon: 'Money' },
+        ],
       },
     ],
   },

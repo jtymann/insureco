@@ -12,6 +12,7 @@ import Divider from '../components/builder/Divider';
 import PolicyCard from '../components/builder/PolicyCard';
 import CoverageComparisonTable from '../components/builder/CoverageComparisonTable';
 import QuoteCalculator from '../components/builder/QuoteCalculator';
+import ClaimsProcessTimeline from '../components/builder/ClaimsProcessTimeline';
 import './ComponentGalleryPage.scss';
 
 // ── Component definitions ────────────────────────────────────────────────────
@@ -247,6 +248,13 @@ const COMPONENTS = [
         description: 'Simple form that shows a clearly placeholder monthly premium estimate. Not a real rating engine.',
         inputs: 'heading, description, coverageTypes[{label, baseRate}], defaultCoverageAmount, ctaText, disclaimer',
         variants: [{ label: 'Default', render: () => <QuoteCalculator /> }],
+      },
+      {
+        id: 'claims-process-timeline',
+        name: 'ClaimsProcessTimeline',
+        description: 'Numbered steps with title, description and icon. Vertical on mobile, horizontal on tablet and up.',
+        inputs: 'heading, showIcons, steps[{title, description, icon}]',
+        variants: [{ label: 'Default', render: () => <ClaimsProcessTimeline /> }],
       },
     ],
   },
