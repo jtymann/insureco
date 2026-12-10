@@ -3,6 +3,7 @@ import CoverageComparisonTable from './CoverageComparisonTable';
 import QuoteCalculator from './QuoteCalculator';
 import ClaimsProcessTimeline, { TIMELINE_ICONS } from './ClaimsProcessTimeline';
 import AgentContactCard from './AgentContactCard';
+import FaqAccordion from './FaqAccordion';
 
 const svg = (body) =>
   `data:image/svg+xml,${encodeURIComponent(
@@ -53,6 +54,13 @@ const icons = {
     <rect x="24" y="16" width="12" height="2" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
     <rect x="24" y="20" width="14" height="2" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
     <rect x="24" y="24" width="10" height="3" rx="1.5" fill="none" stroke="#da1e28" stroke-width="1"/>`),
+  FaqAccordion: svg(`
+    <rect x="4" y="3" width="40" height="7" rx="1" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+    <polyline points="37,5.5 39,7.5 41,5.5" fill="none" stroke="#da1e28" stroke-width="1.1"/>
+    <rect x="4" y="12" width="40" height="14" rx="1" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+    <rect x="8" y="15" width="16" height="2" rx="0.75" fill="none" stroke="#161616" stroke-width="1"/>
+    <rect x="8" y="20" width="28" height="1.5" rx="0.75" fill="none" stroke="#8d8d8d" stroke-width="0.9"/>
+    <rect x="4" y="28" width="40" height="6" rx="1" fill="none" stroke="#8d8d8d" stroke-width="1"/>`),
 };
 
 const insuranceBuilderComponents = [
@@ -205,6 +213,28 @@ const insuranceBuilderComponents = [
       { name: 'email', type: 'string', defaultValue: 'jordan.rivera@insureco.example' },
       { name: 'ctaText', type: 'string', defaultValue: 'Schedule a Call' },
       { name: 'ctaUrl', type: 'string', defaultValue: '/signup' },
+    ],
+  },
+  {
+    component: FaqAccordion,
+    name: 'FaqAccordion',
+    image: icons.FaqAccordion,
+    inputs: [
+      { name: 'heading', type: 'string', defaultValue: 'Frequently Asked Questions' },
+      { name: 'singleOpen', type: 'boolean', defaultValue: false, friendlyName: 'One open at a time' },
+      {
+        name: 'items',
+        type: 'list',
+        subFields: [
+          { name: 'question', type: 'string', defaultValue: 'Question?' },
+          { name: 'answer', type: 'longText', defaultValue: 'Answer.' },
+        ],
+        defaultValue: [
+          { question: 'How do I file a claim?', answer: 'You can file a claim online or by phone at any time. Have your policy number and incident details ready.' },
+          { question: 'When will my coverage start?', answer: 'Coverage typically begins at 12:01 AM on the effective date shown on your policy.' },
+          { question: 'Can I change my plan later?', answer: 'Yes. You can update your coverage level at any time from your dashboard or by contacting an agent.' },
+        ],
+      },
     ],
   },
 ];

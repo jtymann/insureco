@@ -14,6 +14,7 @@ import CoverageComparisonTable from '../components/builder/CoverageComparisonTab
 import QuoteCalculator from '../components/builder/QuoteCalculator';
 import ClaimsProcessTimeline from '../components/builder/ClaimsProcessTimeline';
 import AgentContactCard from '../components/builder/AgentContactCard';
+import FaqAccordion from '../components/builder/FaqAccordion';
 import './ComponentGalleryPage.scss';
 
 // ── Component definitions ────────────────────────────────────────────────────
@@ -263,6 +264,16 @@ const COMPONENTS = [
         description: 'Agent photo, name, title, phone, email and CTA. Falls back to an avatar icon when no photo is set.',
         inputs: 'photo, photoAlt, name, title, phone, email, ctaText, ctaUrl',
         variants: [{ label: 'Default (no photo)', render: () => <AgentContactCard /> }],
+      },
+      {
+        id: 'faq-accordion',
+        name: 'FaqAccordion',
+        description: 'Question/answer accordion with an option to keep only one item open at a time.',
+        inputs: 'heading, singleOpen, items[{question, answer}]',
+        variants: [
+          { label: 'Multiple open', render: () => <FaqAccordion /> },
+          { label: 'One open at a time', render: () => <FaqAccordion singleOpen /> },
+        ],
       },
     ],
   },
