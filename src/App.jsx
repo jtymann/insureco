@@ -26,6 +26,7 @@ import FinancialDashboard3 from "./pages/FinancialDashboard3";
 import FinancialDashboardOptions from "./pages/FinancialDashboardOptions";
 import BuilderPage from "./pages/BuilderPage";
 import ComponentGalleryPage from "./pages/ComponentGalleryPage";
+import InsuranceComponentsDemoPage from "./pages/InsuranceComponentsDemoPage";
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/" element={<BuilderPage />} />
         <Route path="/static" element={<LandingPage />} />
         <Route path="/gallery" element={<ComponentGalleryPage />} />
+        <Route path="/insurance-components" element={<InsuranceComponentsDemoPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignUpPage />} />
         <Route path="/signup/confirmation" element={<SignUpConfirmationPage />} />

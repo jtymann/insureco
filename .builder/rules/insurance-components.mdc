@@ -1,0 +1,28 @@
+---
+description: Six reusable insurance Builder components (PolicyCard, CoverageComparisonTable, QuoteCalculator, ClaimsProcessTimeline, AgentContactCard, FaqAccordion) and their demo route
+globs: src/components/builder/**
+alwaysApply: false
+---
+
+# Insurance Builder Components
+
+All live in `src/components/builder/` (JSX + SCSS pair each) and are registered with Builder in
+`insuranceBuilderComponents.js`, which is spread into `builderComponents.js`.
+
+| Component | Key inputs | Notes |
+|---|---|---|
+| `PolicyCard` | planName, pricePerMonth, features[{text}], ctaText/ctaUrl, highlighted, badgeText | Carbon `Tile`/`Button`/`Tag`. Highlighted = red border, badge, primary CTA. |
+| `CoverageComparisonTable` | plans[{name, highlighted}], rows[{label, values}] | `values` is a comma-separated string, one entry per plan. `yes`/`no` render check/cross, anything else is shown as text. Scrolls horizontally on mobile. Uses Carbon `Table` primitives. |
+| `QuoteCalculator` | coverageTypes[{label, baseRate}], defaultCoverageAmount, disclaimer | Placeholder math in `estimateMonthlyPremium` (not a real rating engine); disclaimer is always shown. Validates age, 5-digit ZIP and amount. |
+| `ClaimsProcessTimeline` | steps[{title, description, icon}], showIcons | Icon names come from `TIMELINE_ICONS` (also drives the Builder enum). Vertical on mobile, horizontal from `$breakpoint-md`. |
+| `AgentContactCard` | photo, name, title, phone, email, ctaText/ctaUrl | Falls back to a `UserAvatar` icon without a photo. |
+| `FaqAccordion` | items[{question, answer}], singleOpen | Carbon `Accordion`; `singleOpen` switches to controlled items so only one is open. |
+
+## Conventions
+- CTA links use `useCtaLinkProps` (internal `/paths` use router navigation; other URLs are plain hrefs).
+- Styling uses global tokens only (`var(--text-primary)`, `var(--spacing-*)`, etc.). `--line-height-normal` is only an SCSS variable (`$line-height-normal`), not a CSS custom property.
+- The table highlight column overrides the global DataTable `!important` backgrounds in `components.scss` with higher specificity.
+
+## Preview
+- Demo page: `/insurance-components` (`src/pages/InsuranceComponentsDemoPage.jsx`).
+- Also listed under the "Insurance" group in the component gallery at `/gallery`.

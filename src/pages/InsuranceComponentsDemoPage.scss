@@ -1,0 +1,49 @@
+@use '../styles/tokens' as *;
+
+.insurance-demo {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--spacing-07) var(--spacing-05);
+
+  &__header {
+    margin-bottom: var(--spacing-08);
+
+    h1 {
+      font-size: var(--heading-h2-size);
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-03);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin: 0;
+    }
+  }
+
+  &__section {
+    margin-bottom: var(--spacing-09);
+
+    > h2 {
+      font-size: var(--heading-h5-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: var(--spacing-03);
+      margin: 0 0 var(--spacing-06);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-05);
+  }
+}
+
+@media (min-width: $breakpoint-md) {
+  .insurance-demo__cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
