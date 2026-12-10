@@ -9,6 +9,7 @@ import BuilderEyebrow from '../components/builder/BuilderEyebrow';
 import BuilderSubtitle from '../components/builder/BuilderSubtitle';
 import BuilderBody from '../components/builder/BuilderBody';
 import Divider from '../components/builder/Divider';
+import PolicyCard from '../components/builder/PolicyCard';
 import './ComponentGalleryPage.scss';
 
 // ── Component definitions ────────────────────────────────────────────────────
@@ -214,6 +215,21 @@ const COMPONENTS = [
               />
             ),
           },
+        ],
+      },
+    ],
+  },
+  {
+    group: 'Insurance',
+    items: [
+      {
+        id: 'policy-card',
+        name: 'PolicyCard',
+        description: 'Plan card with price, feature list and CTA. The highlighted variant adds a red border, badge and primary CTA.',
+        inputs: 'planName, pricePerMonth, priceSuffix, description, features[], ctaText, ctaUrl, highlighted, badgeText',
+        variants: [
+          { label: 'Default', render: () => <div style={{ maxWidth: 360 }}><PolicyCard /></div> },
+          { label: 'Highlighted', render: () => <div style={{ maxWidth: 360 }}><PolicyCard planName="Premium" pricePerMonth="129" highlighted /></div> },
         ],
       },
     ],
