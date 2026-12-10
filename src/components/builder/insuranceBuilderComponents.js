@@ -1,5 +1,6 @@
 import PolicyCard from './PolicyCard';
 import CoverageComparisonTable from './CoverageComparisonTable';
+import QuoteCalculator from './QuoteCalculator';
 
 const svg = (body) =>
   `data:image/svg+xml,${encodeURIComponent(
@@ -23,6 +24,14 @@ const icons = {
     <line x1="37" y1="17" x2="41" y2="21" stroke="#525252" stroke-width="1"/>
     <line x1="41" y1="17" x2="37" y2="21" stroke="#525252" stroke-width="1"/>
     <polyline points="23,27 25,29 28,25" fill="none" stroke="#da1e28" stroke-width="1.25"/>`),
+  QuoteCalculator: svg(`
+    <rect x="4" y="1" width="40" height="34" rx="2" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+    <rect x="8" y="5" width="14" height="5" rx="1" fill="none" stroke="#525252" stroke-width="1"/>
+    <rect x="26" y="5" width="14" height="5" rx="1" fill="none" stroke="#525252" stroke-width="1"/>
+    <rect x="8" y="13" width="14" height="5" rx="1" fill="none" stroke="#525252" stroke-width="1"/>
+    <rect x="26" y="13" width="14" height="5" rx="1" fill="none" stroke="#525252" stroke-width="1"/>
+    <rect x="8" y="21" width="12" height="4" rx="1.5" fill="none" stroke="#da1e28" stroke-width="1.1"/>
+    <rect x="8" y="28" width="20" height="3.5" rx="1" fill="none" stroke="#161616" stroke-width="1.25"/>`),
 };
 
 const insuranceBuilderComponents = [
@@ -101,6 +110,40 @@ const insuranceBuilderComponents = [
           { label: 'Deductible', values: '$1,000, $500, $250' },
           { label: 'Rental car reimbursement', values: 'no, no, yes' },
         ],
+      },
+    ],
+  },
+  {
+    component: QuoteCalculator,
+    name: 'QuoteCalculator',
+    image: icons.QuoteCalculator,
+    inputs: [
+      { name: 'heading', type: 'string', defaultValue: 'Estimate Your Premium' },
+      {
+        name: 'description',
+        type: 'string',
+        defaultValue: 'Answer a few questions to see a ballpark monthly price.',
+      },
+      {
+        name: 'coverageTypes',
+        type: 'list',
+        subFields: [
+          { name: 'label', type: 'string', defaultValue: 'Coverage type' },
+          { name: 'baseRate', type: 'string', defaultValue: '40', helperText: 'Placeholder monthly base rate in dollars' },
+        ],
+        defaultValue: [
+          { label: 'Auto', baseRate: '45' },
+          { label: 'Home', baseRate: '60' },
+          { label: 'Renters', baseRate: '15' },
+        ],
+      },
+      { name: 'defaultCoverageAmount', type: 'string', defaultValue: '100000' },
+      { name: 'ctaText', type: 'string', defaultValue: 'Calculate Estimate' },
+      {
+        name: 'disclaimer',
+        type: 'string',
+        defaultValue:
+          'Placeholder estimate for demonstration only. This is not a real quote and does not reflect actual rates.',
       },
     ],
   },

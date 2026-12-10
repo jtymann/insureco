@@ -11,6 +11,7 @@ import BuilderBody from '../components/builder/BuilderBody';
 import Divider from '../components/builder/Divider';
 import PolicyCard from '../components/builder/PolicyCard';
 import CoverageComparisonTable from '../components/builder/CoverageComparisonTable';
+import QuoteCalculator from '../components/builder/QuoteCalculator';
 import './ComponentGalleryPage.scss';
 
 // ── Component definitions ────────────────────────────────────────────────────
@@ -239,6 +240,13 @@ const COMPONENTS = [
         description: 'Plans as columns, coverage rows as rows. Cell values "yes"/"no" render a check/cross; any other text is shown as-is. Scrolls horizontally on small screens.',
         inputs: 'heading, featureColumnLabel, plans[{name, highlighted}], rows[{label, values}]',
         variants: [{ label: 'Default', render: () => <CoverageComparisonTable /> }],
+      },
+      {
+        id: 'quote-calculator',
+        name: 'QuoteCalculator',
+        description: 'Simple form that shows a clearly placeholder monthly premium estimate. Not a real rating engine.',
+        inputs: 'heading, description, coverageTypes[{label, baseRate}], defaultCoverageAmount, ctaText, disclaimer',
+        variants: [{ label: 'Default', render: () => <QuoteCalculator /> }],
       },
     ],
   },
