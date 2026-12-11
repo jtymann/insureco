@@ -22,6 +22,7 @@ import {
 } from '@carbon/react';
 import { ArrowRight, Home as HomeIcon, Car } from '@carbon/icons-react';
 import StepBreadcrumb from '../components/StepBreadcrumb';
+import StatusTag from '../components/portal/StatusTag';
 import './ThemePreviewPage.scss';
 
 export default function ThemePreviewPage() {
@@ -414,6 +415,16 @@ export default function ThemePreviewPage() {
               <Tag type="blue">Blue Tag</Tag>
               <Tag type="gray">Gray Tag</Tag>
               <Tag type="purple">Purple Tag</Tag>
+            </div>
+          </section>
+
+          <section className="preview-section">
+            <Heading className="section-heading">Status Tags (Policies, Claims, Billing)</Heading>
+            <div className="component-row">
+              <StatusTag status="Active" />
+              <StatusTag status="Pending" />
+              <StatusTag status="Denied" />
+              <StatusTag status="Expired" />
             </div>
           </section>
 

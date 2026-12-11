@@ -25,8 +25,23 @@ import {
   CheckmarkFilled,
   ErrorFilled,
   WarningFilled,
+  Renew,
+  Money,
+  Upload,
+  Edit,
+  Chat,
 } from '@carbon/icons-react';
+import { upcomingRenewals, recentActivity } from '../data/dashboardData';
+import { getRenewalUrgencyTagType } from '../utils/statusTags';
 import './DashboardHome.scss';
+
+const ACTIVITY_ICONS = {
+  payment: Money,
+  claim: Task,
+  upload: Upload,
+  edit: Edit,
+  message: Chat,
+};
 
 export default function DashboardHome() {
   const navigate = useNavigate();
@@ -314,6 +329,50 @@ export default function DashboardHome() {
               </Table>
             )}
           </DataTable>
+        </Tile>
+      </Column>
+
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="data-tile widget-tile">
+          <div className="tile-header">
+            <Heading className="tile-title">Upcoming renewals</Heading>
+            <Renew size={20} className="widget-header-icon" aria-hidden="true" />
+          </div>
+          <ul className="widget-list">
+            {upcomingRenewals.map((item) => (
+              <li key={item.id} className="widget-item">
+                <div className="widget-item-main">
+                  <p className="widget-item-title">{item.name}</p>
+                  <p className="widget-item-meta">Renews {item.renewalDate}</p>
+                </div>
+                <Tag type={getRenewalUrgencyTagType(item.daysRemaining)}>
+                  {item.daysRemaining} days
+                </Tag>
+              </li>
+            ))}
+          </ul>
+        </Tile>
+      </Column>
+
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="data-tile widget-tile">
+          <div className="tile-header">
+            <Heading className="tile-title">Recent activity</Heading>
+          </div>
+          <ul className="widget-list">
+            {recentActivity.map((item) => {
+              const Icon = ACTIVITY_ICONS[item.icon];
+              return (
+                <li key={item.id} className="widget-item">
+                  <div className="activity-icon">
+                    <Icon size={16} aria-hidden="true" />
+                  </div>
+                  <p className="widget-item-title activity-text">{item.text}</p>
+                  <span className="widget-item-meta activity-time">{item.time}</span>
+                </li>
+              );
+            })}
+          </ul>
         </Tile>
       </Column>
 
