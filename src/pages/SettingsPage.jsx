@@ -29,6 +29,7 @@ const NOTIFICATION_ITEMS = [
 
 export default function SettingsPage() {
   const { isDark, setLightTheme, setDarkTheme } = useTheme();
+  const [selectedTab, setSelectedTab] = useState(0);
   const [profile, setProfile] = useState({ name: '', email: '', phone: '' });
   const [saved, setSaved] = useState(false);
   const [notifications, setNotifications] = useState({
@@ -54,7 +55,10 @@ export default function SettingsPage() {
 
       <Column lg={16} md={8} sm={4}>
         <Tile className="data-tile">
-          <Tabs>
+          <Tabs
+            selectedIndex={selectedTab}
+            onChange={({ selectedIndex }) => setSelectedTab(selectedIndex)}
+          >
             <TabList aria-label="Account settings sections">
               <Tab>Profile</Tab>
               <Tab>Notifications</Tab>

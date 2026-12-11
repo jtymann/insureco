@@ -108,6 +108,12 @@
   color: var(--text-primary) !important;
   background-color: transparent;
 
+  // Carbon paints the selected segment with a ::after using a hardcoded
+  // inverse layer. Override it or the label sits on a black block.
+  &::after {
+    background-color: var(--background-primary) !important;
+  }
+
   &:hover {
     background-color: var(--background-hover);
   }
@@ -117,11 +123,24 @@
   }
 }
 
-.cds--content-switcher--selected {
+// Specificity matches Carbon's
+// `.cds--content-switcher .cds--content-switcher-btn.cds--content-switcher--selected`.
+.cds--content-switcher .cds--content-switcher-btn.cds--content-switcher--selected {
   background-color: var(--background-primary) !important;
   color: var(--text-primary) !important;
+  box-shadow: inset 0 calc(var(--spacing-01) * -1) 0 var(--interactive-primary);
 
-  &:hover {
+  &::after {
+    background-color: var(--background-primary) !important;
+    box-shadow: inset 0 calc(var(--spacing-01) * -1) 0 var(--interactive-primary);
+  }
+
+  .cds--content-switcher__label {
+    color: var(--text-primary) !important;
+  }
+
+  &:hover,
+  &:hover::after {
     background-color: var(--background-primary) !important;
   }
 }

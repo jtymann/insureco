@@ -141,12 +141,12 @@ export default function ClaimsPage() {
                   Close
                 </Button>
               </div>
-              <p className="detail-meta">
+              <div className="detail-meta">
                 <StatusTag status={selected.status} size="sm" />
                 <span>
                   {selected.type} &middot; {formatCurrency(selected.amount, false)}
                 </span>
-              </p>
+              </div>
               <p className="detail-desc">{selected.description}</p>
               <ol className="timeline" aria-label="Claim status timeline">
                 {selected.timeline.map((step) => (

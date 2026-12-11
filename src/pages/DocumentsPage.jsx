@@ -43,7 +43,8 @@ function downloadDocument(doc) {
     downloadBlob(doc.file.name, doc.file);
     return;
   }
-  downloadClientFile(doc.name, previewText(doc));
+  const previewName = doc.name.replace(/\.[^.]+$/, '') + '.txt';
+  downloadClientFile(previewName, previewText(doc));
 }
 
 export default function DocumentsPage() {
