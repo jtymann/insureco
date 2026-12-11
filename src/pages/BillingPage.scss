@@ -1,0 +1,46 @@
+@use '../styles/tokens' as *;
+@use '../styles/portal-page' as portal;
+
+.billing-page {
+  @include portal.portal-page;
+
+  .billing-filter {
+    min-width: 14rem;
+  }
+
+  .upcoming-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .upcoming-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: var(--spacing-04);
+    padding: var(--spacing-04) 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: var(--body-md-size);
+    color: var(--text-primary);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .upcoming-policy {
+      color: var(--text-secondary);
+    }
+
+    .upcoming-amount {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    @media (max-width: 672px) {
+      grid-template-columns: 1fr auto;
+
+      .upcoming-policy {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}

@@ -31,6 +31,7 @@ import ComponentGalleryPage from "./pages/ComponentGalleryPage";
 const PoliciesPage = lazy(() => import("./pages/PoliciesPage"));
 const ClaimsPage = lazy(() => import("./pages/ClaimsPage"));
 const DocumentsPage = lazy(() => import("./pages/DocumentsPage"));
+const BillingPage = lazy(() => import("./pages/BillingPage"));
 
 function PageFallback() {
   return <Loading withOverlay={false} description="Loading page" />;
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/policies" element={<PoliciesPage />} />
         <Route path="/claims" element={<ClaimsPage />} />
         <Route path="/documents" element={<DocumentsPage />} />
+        <Route path="/billing" element={<BillingPage />} />
         <Route path="/theme-preview" element={<ThemePreviewPage />} />
         <Route path="/progress-preview" element={<ProgressIndicatorPreview />} />
 
