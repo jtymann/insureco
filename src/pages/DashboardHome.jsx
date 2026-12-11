@@ -25,8 +25,29 @@ import {
   CheckmarkFilled,
   ErrorFilled,
   WarningFilled,
+  Renew,
+  Money,
+  Upload,
+  Edit,
+  Chat,
 } from '@carbon/icons-react';
 import './DashboardHome.scss';
+
+const upcomingRenewals = [
+  { id: 'POL-2024-001', name: 'Auto Insurance', renewalDate: '03/01/2026', daysRemaining: 12 },
+  { id: 'POL-2024-002', name: 'Home Insurance', renewalDate: '04/15/2026', daysRemaining: 57 },
+  { id: 'POL-2024-003', name: 'Umbrella Policy', renewalDate: '07/30/2026', daysRemaining: 163 },
+];
+
+const recentActivity = [
+  { id: 1, icon: Money, text: 'Premium payment of $124.00 received', time: '2 hours ago' },
+  { id: 2, icon: Task, text: 'Claim CLM-2024-045 moved to In Review', time: '1 day ago' },
+  { id: 3, icon: Upload, text: 'Uploaded photos for claim CLM-2024-045', time: '2 days ago' },
+  { id: 4, icon: Edit, text: 'Updated mailing address', time: '5 days ago' },
+  { id: 5, icon: Chat, text: 'Message from your agent about renewal', time: '1 week ago' },
+];
+
+const getRenewalTagType = (days) => (days <= 30 ? 'red' : days <= 90 ? 'blue' : 'gray');
 
 export default function DashboardHome() {
   const navigate = useNavigate();
@@ -314,6 +335,49 @@ export default function DashboardHome() {
               </Table>
             )}
           </DataTable>
+        </Tile>
+      </Column>
+
+      {/* Upcoming Renewals */}
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="data-tile widget-tile">
+          <div className="tile-header">
+            <Heading className="tile-title">Upcoming renewals</Heading>
+            <Renew size={20} className="widget-header-icon" />
+          </div>
+          <ul className="widget-list">
+            {upcomingRenewals.map((item) => (
+              <li key={item.id} className="widget-item">
+                <div className="widget-item-main">
+                  <p className="widget-item-title">{item.name}</p>
+                  <p className="widget-item-meta">Renews {item.renewalDate}</p>
+                </div>
+                <Tag type={getRenewalTagType(item.daysRemaining)}>
+                  {item.daysRemaining} days
+                </Tag>
+              </li>
+            ))}
+          </ul>
+        </Tile>
+      </Column>
+
+      {/* Recent Activity */}
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="data-tile widget-tile">
+          <div className="tile-header">
+            <Heading className="tile-title">Recent activity</Heading>
+          </div>
+          <ul className="widget-list">
+            {recentActivity.map(({ id, icon: Icon, text, time }) => (
+              <li key={id} className="widget-item">
+                <div className="activity-icon">
+                  <Icon size={16} />
+                </div>
+                <p className="widget-item-title activity-text">{text}</p>
+                <span className="widget-item-meta activity-time">{time}</span>
+              </li>
+            ))}
+          </ul>
         </Tile>
       </Column>
 
