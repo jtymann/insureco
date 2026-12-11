@@ -1,0 +1,38 @@
+@use '../styles/tokens' as *;
+
+.settings-page {
+  padding: var(--spacing-06) 0;
+  background: var(--background-primary, transparent);
+  color: var(--text-primary);
+
+  &__header {
+    margin-bottom: var(--spacing-07);
+  }
+
+  &__title {
+    font-size: var(--heading-h2-size);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-02) 0;
+  }
+
+  &__subtitle {
+    font-size: var(--body-md-size);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-06);
+    max-width: 32rem;
+    padding: var(--spacing-06) 0;
+
+    .cds--text-input-wrapper,
+    .cds--form-item {
+      width: 100%;
+    }
+  }
+}

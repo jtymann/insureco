@@ -1,0 +1,23 @@
+---
+description: Policy center pages (policies, claims, documents, billing, settings, help) and dashboard widgets
+globs:
+alwaysApply: false
+---
+# Policy Center Pages
+
+Six independent, self-contained pages. None import from each other; each owns its mock data. Routes are in `src/App.jsx`.
+
+| Route | Page | Data |
+|-------|------|------|
+| `/policies` | `src/pages/PoliciesPage.jsx` | `src/data/policyData.js` |
+| `/claims` | `src/pages/ClaimsPage.jsx` (custom `<ol>` timeline; ProgressIndicator is banned) | `src/data/claimsData.js` |
+| `/documents` | `src/pages/DocumentsPage.jsx` (client-side upload only) | `src/data/documentsData.js` |
+| `/billing` | `src/pages/BillingPage.jsx` | `src/data/billingData.js` |
+| `/settings` | `src/pages/SettingsPage.jsx` (appearance uses `useTheme`) | none |
+| `/help` | `src/pages/HelpPage.jsx` | inline FAQs |
+
+Dashboard widgets (Upcoming renewals, Recent activity) live in `src/pages/DashboardHome.jsx` with inline mock data.
+
+Sidebar links are intentionally not added; pages are reached by URL.
+
+Status tag colors (see `/theme-preview`): Active=green, Pending=blue, Denied=red, Expired=gray.
