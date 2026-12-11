@@ -28,6 +28,19 @@ import {
 } from '@carbon/icons-react';
 import './DashboardHome.scss';
 
+const upcomingRenewals = [
+  { id: 'POL-1003', name: '412 Maple Street', type: 'Home', renewsOn: '01/10/2026', daysLeft: 30 },
+  { id: 'POL-1007', name: 'Personal Umbrella', type: 'Umbrella', renewsOn: '02/20/2026', daysLeft: 71 },
+  { id: 'POL-1001', name: '2021 Toyota Camry', type: 'Auto', renewsOn: '03/01/2026', daysLeft: 80 },
+];
+
+const recentActivity = [
+  { id: 1, text: 'Claim CLM-2007 was filed', date: 'Dec 3, 2025' },
+  { id: 2, text: 'Payment of $80.00 received', date: 'Dec 1, 2025' },
+  { id: 3, text: 'Adjuster assigned to CLM-2001', date: 'Nov 30, 2025' },
+  { id: 4, text: 'Policy POL-1010 is pending approval', date: 'Nov 24, 2025' },
+];
+
 export default function DashboardHome() {
   const navigate = useNavigate();
 
@@ -357,6 +370,37 @@ export default function DashboardHome() {
               </div>
             </Tile>
           </div>
+        </Tile>
+      </Column>
+      {/* Upcoming renewals and recent activity */}
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="widget-card">
+          <Heading className="widget-title">Upcoming renewals</Heading>
+          <ul className="widget-list">
+            {upcomingRenewals.map((r) => (
+              <li key={r.id}>
+                <div>
+                  <p className="widget-primary">{r.name}</p>
+                  <p className="widget-secondary">{r.type} - renews {r.renewsOn}</p>
+                </div>
+                <Tag type={r.daysLeft <= 30 ? 'blue' : 'gray'} size="sm">{r.daysLeft} days</Tag>
+              </li>
+            ))}
+          </ul>
+        </Tile>
+      </Column>
+
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="widget-card">
+          <Heading className="widget-title">Recent activity</Heading>
+          <ul className="widget-list">
+            {recentActivity.map((a) => (
+              <li key={a.id}>
+                <p className="widget-primary">{a.text}</p>
+                <span className="widget-secondary">{a.date}</span>
+              </li>
+            ))}
+          </ul>
         </Tile>
       </Column>
     </Grid>
