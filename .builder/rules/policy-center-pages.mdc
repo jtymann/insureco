@@ -1,0 +1,26 @@
+---
+description: Policy center pages (policies, claims, documents, billing, settings, help), their routes and mock data files
+globs:
+alwaysApply: false
+---
+# Policy Center Pages
+
+All pages live in `src/pages/`, follow `src/pages/business/FleetPage.jsx` layout (Grid > page-header > summary Tiles > filter/data Tiles), and use `@use '../styles/tokens' as *;` plus the shared mixin in `src/pages/_policyCenterShared.scss` (`@include policy-center-page;` inside a page root class). Carbon `ProgressIndicator` is banned; the claims timeline is a custom `<ol>`.
+
+| Route | Page | Data file |
+|-------|------|-----------|
+| `/policies` | `PoliciesPage` - search, type/status dropdowns, sortable table, pagination, empty state | `src/data/policyData.js` |
+| `/claims` | `ClaimsPage` - summary tiles, ContentSwitcher status filter, row-click detail panel with `<ol>` timeline | `src/data/claimsData.js` |
+| `/documents` | `DocumentsPage` - category ContentSwitcher, search, table with file icons and (mock) downloads, client-side-only FileUploaderDropContainer | `src/data/documentsData.js` |
+| `/billing` | `BillingPage` - next payment, autopay Toggle, YTD paid, upcoming list, filterable paginated history | `src/data/billingData.js` |
+| `/settings` | `SettingsPage` - Profile (success InlineNotification on save), Notifications toggles, Appearance (light/dark via `useTheme`) | inline |
+| `/help` | `HelpPage` - searchable FAQ Accordion by category, contact form with success InlineNotification, contact tiles | inline |
+
+Routes are registered in `src/App.jsx`. `DashboardHome` also has "Upcoming renewals" and "Recent activity" widgets with inline mock data.
+
+## Status tag colors
+- Policies: Active = green, Pending = blue, Expired = gray
+- Claims: Open = blue, In Review = purple, Approved = green, Closed = gray
+- Payments: Paid = green, Failed = red, Refunded = gray
+
+These are shown in the "Status Tags" section of `/theme-preview`. Uploads, downloads, form submissions and settings are client-side mock only (no backend).
