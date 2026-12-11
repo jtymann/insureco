@@ -1,0 +1,6 @@
+@use '../styles/tokens' as *;
+@use './policyCenterShared' as *;
+
+.policies-page {
+  @include policy-center-page;
+}

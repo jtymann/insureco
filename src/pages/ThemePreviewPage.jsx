@@ -417,6 +417,21 @@ export default function ThemePreviewPage() {
             </div>
           </section>
 
+          {/* Status Tags Section */}
+          <section className="preview-section">
+            <Heading className="section-heading">Status Tags</Heading>
+            <div className="component-row">
+              <Tag type="green">Active</Tag>
+              <Tag type="blue">Pending</Tag>
+              <Tag type="gray">Expired</Tag>
+              <Tag type="blue">Open</Tag>
+              <Tag type="purple">In Review</Tag>
+              <Tag type="green">Approved</Tag>
+              <Tag type="gray">Closed</Tag>
+              <Tag type="red">Failed</Tag>
+            </div>
+          </section>
+
           {/* Notifications Section */}
           <section className="preview-section">
             <Heading className="section-heading">Notifications</Heading>

@@ -1,0 +1,50 @@
+@use '../styles/tokens' as *;
+@use './policyCenterShared' as *;
+
+.help-page {
+  @include policy-center-page;
+
+  .faq-category {
+    font-size: var(--heading-h5-size, 1rem);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: var(--spacing-06) 0 var(--spacing-03) 0;
+
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-05);
+    max-width: 640px;
+  }
+
+  .contact-tile {
+    padding: var(--spacing-05);
+    margin-bottom: var(--spacing-05);
+    display: flex;
+    gap: var(--spacing-04);
+    align-items: flex-start;
+
+    svg {
+      color: var(--interactive-primary);
+      flex-shrink: 0;
+    }
+
+    h4 {
+      font-size: var(--body-md-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-02) 0;
+    }
+
+    p {
+      font-size: var(--body-sm-size);
+      color: var(--text-secondary);
+      margin: 0;
+    }
+  }
+}

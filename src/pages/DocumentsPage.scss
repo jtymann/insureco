@@ -1,0 +1,38 @@
+@use '../styles/tokens' as *;
+@use './policyCenterShared' as *;
+
+.documents-page {
+  @include policy-center-page;
+
+  .filters-grid {
+    grid-template-columns: 1fr 2fr;
+    align-items: end;
+
+    @media (max-width: 672px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .file-name {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-03);
+    color: var(--text-primary);
+
+    svg {
+      color: var(--interactive-primary);
+      flex-shrink: 0;
+    }
+  }
+
+  .upload-tile {
+    padding: var(--spacing-05);
+    margin-bottom: var(--spacing-07);
+
+    .upload-note {
+      font-size: var(--body-sm-size);
+      color: var(--text-secondary);
+      margin: 0 0 var(--spacing-04) 0;
+    }
+  }
+}

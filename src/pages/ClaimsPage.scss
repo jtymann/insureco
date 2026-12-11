@@ -1,0 +1,112 @@
+@use '../styles/tokens' as *;
+@use './policyCenterShared' as *;
+
+.claims-page {
+  @include policy-center-page;
+
+  .switcher-wrap {
+    margin-bottom: var(--spacing-05);
+    max-width: 640px;
+  }
+
+  .claims-row {
+    cursor: pointer;
+  }
+
+  .detail-tile {
+    padding: var(--spacing-05);
+    margin-bottom: var(--spacing-07);
+
+    .detail-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--spacing-04);
+      margin-bottom: var(--spacing-05);
+
+      dt {
+        font-size: var(--body-sm-size);
+        color: var(--text-secondary);
+      }
+
+      dd {
+        margin: 0;
+        color: var(--text-primary);
+        font-weight: var(--font-weight-semibold);
+      }
+    }
+
+    .detail-description {
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-06) 0;
+    }
+  }
+
+  .claim-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 0 0 var(--spacing-06) var(--spacing-07);
+      color: var(--text-secondary);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid var(--border-strong);
+        background: var(--background-primary);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 20px;
+        bottom: 0;
+        width: 2px;
+        background: var(--border-subtle);
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+
+        &::after {
+          display: none;
+        }
+      }
+
+      .timeline-label {
+        color: var(--text-primary);
+        font-weight: var(--font-weight-semibold);
+      }
+
+      .timeline-date {
+        font-size: var(--body-sm-size);
+        color: var(--text-tertiary);
+      }
+
+      &.timeline-step--complete::before {
+        background: var(--interactive-primary);
+        border-color: var(--interactive-primary);
+      }
+
+      &.timeline-step--current::before {
+        border-color: var(--interactive-primary);
+        border-width: 4px;
+      }
+
+      &.timeline-step--upcoming .timeline-label {
+        color: var(--text-secondary);
+        font-weight: var(--font-weight-regular, 400);
+      }
+    }
+  }
+}
