@@ -29,6 +29,7 @@ import ClaimsPage from "./pages/ClaimsPage";
 import DocumentsPage from "./pages/DocumentsPage";
 import BillingPage from "./pages/BillingPage";
 import SettingsPage from "./pages/SettingsPage";
+import HelpPage from "./pages/HelpPage";
 import BuilderPage from "./pages/BuilderPage";
 import ComponentGalleryPage from "./pages/ComponentGalleryPage";
 
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/documents" element={<DocumentsPage />} />
         <Route path="/billing" element={<BillingPage />} />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/help" element={<HelpPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/theme-preview" element={<ThemePreviewPage />} />
         <Route path="/progress-preview" element={<ProgressIndicatorPreview />} />
