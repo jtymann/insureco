@@ -25,6 +25,7 @@ import FinancialDashboard2 from "./pages/FinancialDashboard2";
 import FinancialDashboard3 from "./pages/FinancialDashboard3";
 import FinancialDashboardOptions from "./pages/FinancialDashboardOptions";
 import PoliciesPage from "./pages/PoliciesPage";
+import ClaimsPage from "./pages/ClaimsPage";
 import BuilderPage from "./pages/BuilderPage";
 import ComponentGalleryPage from "./pages/ComponentGalleryPage";
 
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/financial-dashboard-2" element={<FinancialDashboard2 />} />
         <Route path="/financial-dashboard-3" element={<FinancialDashboard3 />} />
         <Route path="/policies" element={<PoliciesPage />} />
+        <Route path="/claims" element={<ClaimsPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/theme-preview" element={<ThemePreviewPage />} />
         <Route path="/progress-preview" element={<ProgressIndicatorPreview />} />
