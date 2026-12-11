@@ -25,11 +25,26 @@ import {
   CheckmarkFilled,
   ErrorFilled,
   WarningFilled,
+  Renew,
+  Time,
 } from '@carbon/icons-react';
 import './DashboardHome.scss';
 
 export default function DashboardHome() {
   const navigate = useNavigate();
+
+  const upcomingRenewals = [
+    { id: 'POL-2024-001', name: 'Auto Insurance', date: 'Jan 15, 2025', daysLeft: 35 },
+    { id: 'POL-2024-002', name: 'Home Insurance', date: 'Feb 1, 2025', daysLeft: 52 },
+    { id: 'POL-2024-005', name: 'Umbrella Insurance', date: 'May 1, 2025', daysLeft: 141 },
+  ];
+
+  const recentActivity = [
+    { id: 'a1', title: 'Claim CLM-1004 submitted', time: 'Dec 3, 2024' },
+    { id: 'a2', title: 'Payment of $124.00 received', time: 'Dec 15, 2024' },
+    { id: 'a3', title: 'Document "Invoice - November 2024" added', time: 'Nov 1, 2024' },
+    { id: 'a4', title: 'Claim CLM-1003 approved', time: 'Nov 25, 2024' },
+  ];
 
   const policies = [
     { 
@@ -263,6 +278,46 @@ export default function DashboardHome() {
               </Table>
             )}
           </DataTable>
+        </Tile>
+      </Column>
+
+      {/* Upcoming Renewals & Recent Activity */}
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="data-tile widget-tile">
+          <div className="tile-header">
+            <Heading className="tile-title">Upcoming renewals</Heading>
+          </div>
+          <ul className="widget-list">
+            {upcomingRenewals.map((r) => (
+              <li key={r.id} className="widget-item">
+                <Renew size={20} className="widget-icon" />
+                <div className="widget-text">
+                  <span className="widget-title">{r.name}</span>
+                  <span className="widget-meta">{r.id} &middot; {r.date}</span>
+                </div>
+                <Tag type={r.daysLeft <= 60 ? 'blue' : 'gray'} size="sm">{r.daysLeft} days</Tag>
+              </li>
+            ))}
+          </ul>
+        </Tile>
+      </Column>
+
+      <Column lg={8} md={8} sm={4}>
+        <Tile className="data-tile widget-tile">
+          <div className="tile-header">
+            <Heading className="tile-title">Recent activity</Heading>
+          </div>
+          <ul className="widget-list">
+            {recentActivity.map((a) => (
+              <li key={a.id} className="widget-item">
+                <Time size={20} className="widget-icon" />
+                <div className="widget-text">
+                  <span className="widget-title">{a.title}</span>
+                  <span className="widget-meta">{a.time}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Tile>
       </Column>
 
