@@ -1,0 +1,40 @@
+---
+description: Policy center pages (policies, claims, documents, billing, settings, help) and dashboard widgets
+globs:
+  - "src/pages/PoliciesPage.jsx"
+  - "src/pages/ClaimsPage.jsx"
+  - "src/pages/DocumentsPage.jsx"
+  - "src/pages/BillingPage.jsx"
+  - "src/pages/SettingsPage.jsx"
+  - "src/pages/HelpPage.jsx"
+alwaysApply: false
+---
+
+# Policy Center Pages
+
+Personal policy-center pages share layout, status colors, and table helpers. Routes are lazy-loaded in `src/App.jsx`. Pages are reached by URL. Sidebar links are not added.
+
+| Route | Page | Data |
+|-------|------|------|
+| `/policies` | `src/pages/PoliciesPage.jsx` | `src/data/policyData.js` |
+| `/claims` | `src/pages/ClaimsPage.jsx` | `src/data/claimsData.js` |
+| `/documents` | `src/pages/DocumentsPage.jsx` | `src/data/documentsData.js` |
+| `/billing` | `src/pages/BillingPage.jsx` | `src/data/billingData.js` |
+| `/settings` | `src/pages/SettingsPage.jsx` | none (theme comes from `useTheme`) |
+| `/help` | `src/pages/HelpPage.jsx` | `src/data/helpData.js` |
+
+## Shared pieces
+
+- Page chrome matches Fleet: `src/styles/portal-page.scss` and `src/components/portal/PortalPageHeader.jsx`. SCSS files still start with `@use '../styles/tokens' as *;`.
+- Status tags: `src/utils/statusTags.js` and `src/components/portal/StatusTag.jsx`. Active is green, Pending is blue, Denied is red, Expired is gray. The same map covers claim and payment statuses. Do not duplicate the map in a page.
+- Dates and file sizes: `src/utils/portalFormat.js`. Format `YYYY-MM-DD` with `formatIsoDate` so the calendar day does not shift. Currency uses `formatCurrency` from `src/utils/businessHelpers.js`.
+- Search, sort, and pagination: `src/utils/tableQuery.js` and `src/hooks/usePagedTable.js`.
+
+## Page rules
+
+- Claims timeline is a custom ordered list. Do not use Carbon `ProgressIndicator`.
+- Claim rows must be keyboard operable (Enter and Space) and expose `aria-selected`.
+- Document upload is client-side only. Nothing is sent to a server. Uploaded files use `FileUploaderItem` status `edit` so they can be removed.
+- Settings appearance calls `setLightTheme` and `setDarkTheme`.
+- Dashboard widgets (upcoming renewals, recent activity) read `src/data/dashboardData.js`. Renewal urgency tags use `getRenewalUrgencyTagType`.
+- Status tag colors are also shown on `/theme-preview`.

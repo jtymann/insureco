@@ -1,0 +1,67 @@
+@use '../styles/tokens' as *;
+@use '../styles/portal-page' as portal;
+
+.documents-page {
+  @include portal.portal-page;
+
+  .documents-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--spacing-05);
+
+    .cds--content-switcher {
+      flex: 1 1 auto;
+      max-width: 40rem;
+    }
+
+    .cds--search {
+      flex: 1 1 16rem;
+      max-width: 20rem;
+    }
+
+    @media (max-width: 672px) {
+      flex-direction: column;
+      align-items: stretch;
+
+      .cds--content-switcher,
+      .cds--search {
+        max-width: none;
+      }
+    }
+  }
+
+  .doc-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-03);
+    color: var(--text-primary);
+  }
+
+  .doc-icon {
+    color: var(--interactive-primary);
+    flex-shrink: 0;
+  }
+
+  .download-cell {
+    text-align: right;
+    width: var(--spacing-09);
+  }
+
+  .documents-upload {
+    .cds--file,
+    .cds--file-browse-btn {
+      max-width: none;
+    }
+  }
+
+  .upload-hint {
+    margin: var(--spacing-03) 0 0 0;
+    font-size: var(--body-sm-size);
+    color: var(--text-secondary);
+  }
+
+  .upload-list {
+    margin-top: var(--spacing-04);
+  }
+}

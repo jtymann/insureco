@@ -166,8 +166,11 @@ $dark-text-on-dark: $color-grey-10;  // Light text for dark backgrounds
   --color-brand-blue-90: #{$color-brand-blue-90};
   --color-brand-blue-100: #{$color-brand-blue-100};
 
-  // Semantic colors (static)
+  // Semantic colors (static). Tag overrides in components.scss read the
+  // success scale directly; the single --color-success token is not enough.
   --color-success: #{$color-success-60};
+  --color-success-10: #{$color-success-10};
+  --color-success-70: #{$color-success-70};
   --color-warning: #{$color-warning-60};
   --color-error: #{$color-error-60};
   --color-info: #{$color-info-60};

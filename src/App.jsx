@@ -1,5 +1,6 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Loading } from "@carbon/react";
 import Layout from "./components/Layout";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
@@ -27,9 +28,21 @@ import FinancialDashboardOptions from "./pages/FinancialDashboardOptions";
 import BuilderPage from "./pages/BuilderPage";
 import ComponentGalleryPage from "./pages/ComponentGalleryPage";
 
+const PoliciesPage = lazy(() => import("./pages/PoliciesPage"));
+const ClaimsPage = lazy(() => import("./pages/ClaimsPage"));
+const DocumentsPage = lazy(() => import("./pages/DocumentsPage"));
+const BillingPage = lazy(() => import("./pages/BillingPage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const HelpPage = lazy(() => import("./pages/HelpPage"));
+
+function PageFallback() {
+  return <Loading withOverlay={false} description="Loading page" />;
+}
+
 export default function App() {
   return (
     <Layout>
+      <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path="/" element={<BuilderPage />} />
         <Route path="/static" element={<LandingPage />} />
@@ -43,6 +56,12 @@ export default function App() {
         <Route path="/financial-dashboard-2" element={<FinancialDashboard2 />} />
         <Route path="/financial-dashboard-3" element={<FinancialDashboard3 />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/policies" element={<PoliciesPage />} />
+        <Route path="/claims" element={<ClaimsPage />} />
+        <Route path="/documents" element={<DocumentsPage />} />
+        <Route path="/billing" element={<BillingPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/help" element={<HelpPage />} />
         <Route path="/theme-preview" element={<ThemePreviewPage />} />
         <Route path="/progress-preview" element={<ProgressIndicatorPreview />} />
 
@@ -64,6 +83,7 @@ export default function App() {
         {/* Builder.io CMS catch-all — matches any URL not handled above */}
         <Route path="*" element={<BuilderPage />} />
       </Routes>
+      </Suspense>
     </Layout>
   );
 }
