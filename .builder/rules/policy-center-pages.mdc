@@ -1,0 +1,38 @@
+---
+description: Policy Center pages (policies, claims, documents, billing, settings, help), their routes, and mock data files
+globs:
+alwaysApply: false
+---
+# Policy Center Pages
+
+Each page is self-contained: it has its own `.scss`, imports nothing from the other Policy Center pages, and uses Carbon components plus global tokens only. No sidebar links exist; navigate by URL. Routes are declared in `src/App.jsx`.
+
+| Route | Page | Data |
+|---|---|---|
+| `/policies` | `src/pages/PoliciesPage.jsx` | `src/data/policyData.js` |
+| `/claims` | `src/pages/ClaimsPage.jsx` | `src/data/claimsData.js` |
+| `/documents` | `src/pages/DocumentsPage.jsx` | `src/data/documentsData.js` |
+| `/billing` | `src/pages/BillingPage.jsx` | `src/data/billingData.js` |
+| `/settings` | `src/pages/SettingsPage.jsx` | none (local state; theme via `useTheme`) |
+| `/help` | `src/pages/HelpPage.jsx` | none (FAQ data inline) |
+
+The dashboard (`src/pages/DashboardHome.jsx`) also has "Upcoming renewals" and "Recent activity" widgets with inline mock data.
+
+## Data files
+- `policyData.js`: `policies`, `policyTypes`, `policyStatuses` (Active, Pending, Expired).
+- `claimsData.js`: `claims` (each has a `timeline` array of `{ status, date, note }`), `claimStatuses`.
+- `documentsData.js`: `documents`, `documentCategories`.
+- `billingData.js`: `billingSummary`, `upcomingPayments`, `paymentHistory`, `paymentStatuses`.
+
+## Status tag colors
+- Policies: Active `green`, Pending `blue`, Expired `gray`.
+- Claims: Submitted `blue`, In Review `purple`, Approved `green`, Paid `teal`, Denied `red`.
+- Payments: Paid `green`, Failed `red`, Refunded `gray`.
+- Shown in the "Status Tags" section of `/theme-preview`.
+
+## Notes
+- Layout and styling follow `src/pages/business/FleetPage.jsx` / `.scss`; SCSS starts with `@use '../styles/tokens' as *;`.
+- Tables use Carbon `Table` primitives with manual sort/pagination (Policies, Billing).
+- Claims detail uses a custom `<ol class="claim-timeline">` (Carbon `ProgressIndicator` is banned).
+- Documents upload is client-side only; nothing is sent to a server.
+- Success feedback (Settings profile save, Help contact form) uses `InlineNotification kind="success"`.
