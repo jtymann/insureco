@@ -29,6 +29,7 @@ import ComponentGalleryPage from "./pages/ComponentGalleryPage";
 import PoliciesPage from "./pages/PoliciesPage";
 import ClaimsPage from "./pages/ClaimsPage";
 import DocumentsPage from "./pages/DocumentsPage";
+import BillingPage from "./pages/BillingPage";
 
 export default function App() {
   return (
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/policies" element={<PoliciesPage />} />
         <Route path="/claims" element={<ClaimsPage />} />
         <Route path="/documents" element={<DocumentsPage />} />
+        <Route path="/billing" element={<BillingPage />} />
 
         {/* Business Routes */}
         <Route path="/business" element={<Navigate to="/business/dashboard" replace />} />
