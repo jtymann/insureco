@@ -1,0 +1,6 @@
+@use '../styles/tokens' as *;
+@use '../styles/portal-page' as portal;
+
+.policies-page {
+  @include portal.portal-page;
+}
