@@ -26,6 +26,7 @@ import FinancialDashboard3 from "./pages/FinancialDashboard3";
 import FinancialDashboardOptions from "./pages/FinancialDashboardOptions";
 import BuilderPage from "./pages/BuilderPage";
 import ComponentGalleryPage from "./pages/ComponentGalleryPage";
+import PoliciesPage from "./pages/PoliciesPage";
 
 export default function App() {
   return (
@@ -45,6 +46,8 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/theme-preview" element={<ThemePreviewPage />} />
         <Route path="/progress-preview" element={<ProgressIndicatorPreview />} />
+
+        <Route path="/policies" element={<PoliciesPage />} />
 
         {/* Business Routes */}
         <Route path="/business" element={<Navigate to="/business/dashboard" replace />} />
