@@ -32,6 +32,7 @@ const PoliciesPage = lazy(() => import("./pages/PoliciesPage"));
 const ClaimsPage = lazy(() => import("./pages/ClaimsPage"));
 const DocumentsPage = lazy(() => import("./pages/DocumentsPage"));
 const BillingPage = lazy(() => import("./pages/BillingPage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 
 function PageFallback() {
   return <Loading withOverlay={false} description="Loading page" />;
@@ -58,6 +59,7 @@ export default function App() {
         <Route path="/claims" element={<ClaimsPage />} />
         <Route path="/documents" element={<DocumentsPage />} />
         <Route path="/billing" element={<BillingPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="/theme-preview" element={<ThemePreviewPage />} />
         <Route path="/progress-preview" element={<ProgressIndicatorPreview />} />
 
